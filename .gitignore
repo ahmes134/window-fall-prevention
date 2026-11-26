@@ -1,0 +1,32 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Training outputs (large, can be regenerated)
+runs/
+*.pt
+*_ncnn_model/
+*.onnx
+
+# Datasets: never commit images (size + privacy)
+datasets/
+ml/data/
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.avi
+!docs/**/*.png
+!docs/**/*.gif
+
+# Reference papers (copyrighted, cite instead)
+*.pdf
+
+# Secrets / OS / editor
+.env
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
