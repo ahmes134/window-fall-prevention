@@ -68,7 +68,7 @@ Bottom tab bar (in this order): **Home · Activity · Blind · Settings**. Two e
 - Emergency release card (red border): "Unlocks and raises the blind right away. No connection? Pull the red tab on the blind's bottom bar." Button: **Hold 3 s to release** (press-and-hold, not a tap). Every release is logged and notifies all guardians.
 
 ### 3.4 Settings
-- ALERTS GO TO: guardian list (name, role, channel: "push and call" / "push only"), "+ Add guardian".
+- ALERTS GO TO: guardian list (name, role, phone number for "Call guardian"), "+ Add guardian".
 - NOTIFY ME WHEN:
   - A child is near a window — Always on (locked)
   - The blind lowers — Always on (locked)
@@ -76,7 +76,7 @@ Bottom tab bar (in this order): **Home · Activity · Blind · Settings**. Two e
   - A sensor or motor fails — Always on (locked)
   - A window opens — toggle (default on)
   - Daily summary — toggle (default off)
-- IF NO ONE RESPONDS: "Call after 60 s" toggle (critical only); Quiet hours (22:00–07:00, critical still sounds) → Edit.
+- IF NO ONE RESPONDS: "Alert everyone again after 60 s" toggle (critical only); Quiet hours (22:00–07:00, critical still sounds) → Edit.
 
 ### 3.5 Lock screen notifications
 Push notifications with the bear icon, level label in its colour, title, one-line body. The critical one has actions **I'm on it** and **View camera**. Examples:
@@ -88,8 +88,8 @@ Push notifications with the bear icon, level label in its colour, title, one-lin
 ### 3.6 Critical alert (full screen)
 - Red header: "CRITICAL · 10:42:07", "Child near Nursery window", "The blind is closed. Please go to the room."
 - Live camera panel (local network only) with LIVE badge.
-- Response steps with ✓ / … and seconds: Child detected (camera and radar sensor agree) → Blind lowered (path was clear) → Blind closed and locked (position sensor confirmed) → Waiting for a guardian (calls in N s).
-- Buttons: **I'm on it** (acknowledge, primary), Call guardian, Raise blind (→ Blind screen).
+- Response steps with ✓ / … and seconds: Child detected (camera and radar sensor agree) → Blind lowered (path was clear) → Blind closed and locked (position sensor confirmed) → Waiting for a guardian (alerts everyone again in N s).
+- Buttons: **I'm on it** (acknowledge, primary), Call guardian (pick another guardian; opens the phone's own dialer, no calling service), Raise blind (→ Blind screen).
 
 ### 3.7 Not designed yet (needed before testing)
 First-time setup: sign in → pair with the Pi (QR code or Bluetooth) → connect the Pi to home Wi-Fi → name the window → calibrate blind top/bottom limits → set the child zone on the camera view → guided test (walk-up, obstruction) → invite guardians. Settings also needs a "Windows" section (add, recalibrate).
@@ -98,7 +98,7 @@ First-time setup: sign in → pair with the Pi (QR code or Bluetooth) → connec
 
 | Level | Triggers | Delivery | If ignored | Can mute |
 | --- | --- | --- | --- | --- |
-| Critical | Child near the window · blind lowered · blind blocked | Sound through Do Not Disturb · full-screen alert · all guardians | Repeats every 30 s · phone call after 60 s | No |
+| Critical | Child near the window · blind lowered · blind blocked | Sound through Do Not Disturb · full-screen alert · all guardians | Repeats every 30 s · alerts everyone again after 60 s | No |
 | Warning | Window opened · protection paused | Standard push with sound | One reminder after 10 min | During quiet hours |
 | Fault | Sensor, motor or UART link fails · no status from the Pi | Push with sound · banner on Home until fixed | Hourly reminder | Snooze only |
 | Info | Daily summary · self-test passed · blind raised by an adult | Silent · Activity log only | Nothing | Yes |
