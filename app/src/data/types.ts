@@ -17,7 +17,7 @@ export type EventCode =
   | 'EMERGENCY_RELEASE'
   | 'PROTECTION_RESUMED';
 
-export type SensorName = 'camera' | 'distance' | 'motor' | 'uart';
+export type SensorName = 'camera' | 'radar' | 'motor' | 'uart';
 export type Health = 'ok' | 'fault';
 
 export interface WindowState {

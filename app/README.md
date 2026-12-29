@@ -26,6 +26,7 @@ Use **Settings → Demo controls** to trigger alerts. Data resets when the app r
 
 ## Behaviour that differs from the handoff
 
+- The second sensor is mmWave radar, not a distance sensor. Its status field is `radar`.
 - No automatic phone call. After 60 s everyone is alerted again.
 - Guardians have a phone number, used by "Call guardian" to open the phone's dialer.
 - Raise, Pause and turning protection off are locked while a child is near.

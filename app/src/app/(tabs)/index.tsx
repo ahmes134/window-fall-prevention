@@ -13,7 +13,7 @@ import { colors, radius } from '@/theme';
 
 const sensorNames: Record<SensorName, string> = {
   camera: 'Camera',
-  distance: 'Distance',
+  radar: 'Radar',
   motor: 'Motor',
   uart: 'Link',
 };

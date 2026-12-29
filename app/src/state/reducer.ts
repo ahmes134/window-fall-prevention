@@ -312,7 +312,7 @@ export function reducer(state: AppState, action: Action): AppState {
         windowId: w.id,
         time: now,
         title: `Child near ${w.name} window`,
-        detail: 'Camera and distance sensor agree.',
+        detail: 'Camera and radar sensor agree.',
         status: 'open',
         incident,
       });

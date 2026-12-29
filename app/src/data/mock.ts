@@ -14,7 +14,7 @@ function makeWindow(id: string, name: string, windowOpen: boolean): WindowState 
     path: 'clear',
     autoProtection: true,
     pausedUntil: null,
-    sensors: { camera: 'ok', distance: 'ok', motor: 'ok', uart: 'ok' },
+    sensors: { camera: 'ok', radar: 'ok', motor: 'ok', uart: 'ok' },
   };
 }
 

@@ -74,7 +74,7 @@ function responseStep(e: GuardianEvent, settings: Settings, now: number): Step {
 function stepsFor(e: GuardianEvent, settings: Settings, now: number): Step[] {
   const locked = e.incident!.outcome === 'locked';
   return [
-    { title: 'Child detected', detail: 'Camera and distance sensor agree', state: 'done', at: e.time },
+    { title: 'Child detected', detail: 'Camera and radar sensor agree', state: 'done', at: e.time },
     blindStep(e),
     {
       title: 'Blind closed and locked',
