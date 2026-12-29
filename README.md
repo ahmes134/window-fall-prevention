@@ -39,7 +39,7 @@ Adults walking past or using the window do **not** trigger the barrier. All vide
 | Component | Role |
 |---|---|
 | **Raspberry Pi 4B + Camera Module 3** | Runs the custom-trained YOLO model to detect children vs. adults |
-| **mmWave sensor** | Confirms presence near the window regardless of lighting |
+| **mmWave sensor (HLK-LD2410C)** | Confirms presence near the window regardless of lighting, including a child standing still |
 | **ESP32** | Controls the blind motor, alarm, and fail-safe manual override |
 | **Motorized zebra blind** | Physical barrier between child and window |
 
@@ -48,6 +48,13 @@ Adults walking past or using the window do **not** trigger the barrier. All vide
 - If a **child** is inside the hazard zone for longer than the dwell threshold → trigger
 - If the model is **uncertain** → treat the person as a child (safety first)
 - An adult **carrying** a child does not trigger the barrier
+- The mmWave sensor **never cancels** a camera detection; if they disagree, the blind still lowers
+
+### If something fails
+- **Pi, camera or link to the ESP32 fails:** the ESP32 treats anyone the mmWave sensor detects as a child and lowers the blind
+- **mmWave sensor fails:** the camera still triggers the blind
+- **Both fail:** the ESP32 lowers the blind and keeps it down until an adult releases it
+- **Always:** obstruction detection stays active, the manual release works, and the blind stays up after a release until an adult turns protection back on
 
 ## The Model
 
@@ -100,7 +107,7 @@ python pi/detect.py --model best_ncnn_model
 
 ## Privacy & Safety
 
-- **On-device only:** video is never streamed or uploaded; frames are discarded after processing
+- **Video never leaves the home network:** detection runs on the Raspberry Pi, and guardians can view the live camera only over the home Wi-Fi. Nothing is uploaded, and frames are discarded after processing
 - **No child data collected without consent:** training uses public datasets and consenting adults
 - **Fail-safe:** the blind can always be raised manually without a key, network, or tool, consistent with Ontario O. Reg. 517/06 requirements for window safety devices
 - **Anti-entrapment:** controlled motor force and speed to protect fingers
