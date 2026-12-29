@@ -48,6 +48,13 @@ Adults walking past or using the window do **not** trigger the barrier. All vide
 - If a **child** is inside the hazard zone for longer than the dwell threshold → trigger
 - If the model is **uncertain** → treat the person as a child (safety first)
 - An adult **carrying** a child does not trigger the barrier
+- The mmWave sensor **never cancels** a camera detection; if they disagree, the blind still lowers
+
+### If something fails
+- **Pi, camera or link to the ESP32 fails:** the ESP32 treats anyone the mmWave sensor detects as a child and lowers the blind
+- **mmWave sensor fails:** the camera still triggers the blind
+- **Both fail:** the ESP32 lowers the blind and keeps it down until an adult releases it
+- **Always:** obstruction detection stays active, the manual release works, and the blind stays up after a release until an adult turns protection back on
 
 ## The Model
 
